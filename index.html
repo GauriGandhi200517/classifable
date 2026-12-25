@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private, no-code image classification studio. Build and evaluate a real machine-learning model in your browser.">
+<title>ClassiFable — Train your own visual AI</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#top" class="brand"><img src="logo.svg" alt="" width="42" height="42"><div><strong>Classi<span>Fable</span></strong><small>VISION LEARNING STUDIO</small></div></a>
+  <div class="header-actions"><span class="pill privacy">● Local-first · free</span><label class="theme-label" for="theme">Theme</label><select id="theme"><optgroup label="Dark palettes"><option value="obsidian">Obsidian Mint</option><option value="nebula">Nebula Violet</option><option value="ocean">Ocean Depth</option></optgroup><optgroup label="Light palettes"><option value="ivory">Ivory Garden</option><option value="rose">Rose Quartz</option><option value="sky">Sky Glass</option></optgroup></select></div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">HANDS-ON MACHINE LEARNING</p><h1>Teach your pixels.<br><em>Build your own AI.</em></h1><p>Collect examples, train a real classifier, and see how well it learns. No coding, sign-ins or photo uploads to a server.</p><div class="hero-actions"><button id="demo">Try the built-in demo</button><button id="new-project" class="secondary">New project</button></div></div>
+<div class="hero-visual" aria-hidden="true"><div class="visual-grid"><div class="scene scene-one"><i></i><i></i><i></i><b></b></div><span class="visual-divider">···</span><div class="scene scene-two"><i></i><i></i><i></i><b></b></div><span class="visual-divider">···</span><div class="result-symbol"><div>●</div><div>▲</div><div>■</div></div></div><p>EXAMPLES <span>•</span> LEARNED WEIGHTS <span>•</span> PREDICTION</p></div>
+</section>
+<section class="statusbar" aria-label="Project summary">
+  <div><strong id="class-count">2</strong><span>Classes</span></div><div><strong id="sample-count">0</strong><span>Unique images</span></div><div><strong id="status-value">Ready</strong><span>Model status</span></div><div><strong id="top-accuracy">—</strong><span>Holdout accuracy</span></div>
+</section>
+<div class="workspace-title"><div><p class="eyebrow">WORKSPACE</p><h2>From examples to predictions</h2></div><p>Training and testing stay inside your browser.</p></div>
+<div class="workspace">
+<section class="panel dataset" aria-labelledby="dataset-heading">
+<header class="panel-header"><div class="icon">▦</div><div><p class="eyebrow">COLLECT</p><h3 id="dataset-heading">Your dataset</h3></div><span class="step-label">1 / 3</span></header>
+<p class="muted">Add 4+ varied, unique images per class. More diverse data usually helps.</p>
+<div id="class-list" class="class-list"></div>
+<button class="secondary full" id="add-class">+ Add class</button>
+<p class="micro">Limits: 2–8 classes, 250 total images, 8 MB per file. PNG, JPG and WebP only. Use images you have permission to use.</p>
+</section>
+<section class="panel trainer" aria-labelledby="train-heading">
+<header class="panel-header"><div class="icon">⌁</div><div><p class="eyebrow">LEARN</p><h3 id="train-heading">Model trainer</h3></div><span class="step-label">2 / 3</span></header>
+<div class="method"><span class="method-badge">Real ML</span><strong>Visual feature extractor + softmax classifier</strong><p>Learn class-specific weights from color, spatial and edge features. Optimized for small educational datasets.</p></div>
+<div class="train-settings">
+<label for="epochs">Training epochs <output id="epoch-value">80</output></label><input id="epochs" type="range" min="20" max="200" step="20" value="80">
+<label for="rate">Learning rate</label><select id="rate"><option value="0.03">0.03 — gentle</option><option value="0.1" selected>0.10 — balanced</option><option value="0.2">0.20 — faster</option></select>
+<label for="holdout">Holdout percentage</label><select id="holdout"><option value="0.2" selected>20%</option><option value="0.25">25%</option><option value="0.3">30%</option></select>
+</div>
+<div class="progress-wrap"><div class="progress-head"><span id="train-state">Add training examples</span><strong id="progress-number">0%</strong></div><progress id="training-progress" max="100" value="0"></progress></div>
+<div class="actions"><button id="train" class="full" disabled>Train model</button><button id="cancel" hidden class="secondary full">Cancel training</button></div>
+<p class="micro" id="train-summary">Model learns only from the training split. The holdout set is not used to fit weights.</p>
+<div class="model-io"><button class="secondary" id="export-model" disabled>Export model</button><label class="file-button secondary" for="import-model">Import model</label><input type="file" id="import-model" accept="application/json,.json" class="sr-only"></div>
+</section>
+<section class="panel predictor" aria-labelledby="pred-heading">
+<header class="panel-header"><div class="icon">◎</div><div><p class="eyebrow">TEST</p><h3 id="pred-heading">Prediction lab</h3></div><span class="step-label">3 / 3</span></header>
+<div class="test-image" id="test-image"><div class="image-placeholder"><div class="target-icon">◎</div><strong>Test a new image</strong><span>Upload an image not used in training.</span></div></div>
+<div class="actions test-actions"><label for="test-file" class="file-button secondary">Choose image</label><input type="file" id="test-file" accept="image/png,image/jpeg,image/webp" class="sr-only"><button id="camera-test" class="secondary">Camera</button></div>
+<button id="demo-test" class="secondary full" hidden>Try a fresh demo image</button>
+<div id="predictions" class="predictions"><p class="muted">Train or import a model to see predictions.</p></div>
+<p class="micro">Model scores are uncalibrated, not guaranteed correctness. This is not a production safety or identity system.</p>
+</section>
+</div>
+<section class="panel evaluation" aria-labelledby="eval-heading">
+<header class="panel-header"><div class="icon">▥</div><div><p class="eyebrow">MEASURE</p><h3 id="eval-heading">Learning dashboard</h3></div></header>
+<p class="muted" id="eval-intro">Train a classifier to compare real training and holdout results.</p>
+<div class="metric-grid"><div><label>Train accuracy</label><strong id="metric-train">—</strong></div><div><label>Holdout accuracy</label><strong id="metric-val">—</strong></div><div><label>Holdout loss</label><strong id="metric-loss">—</strong></div><div><label>Train / holdout</label><strong id="metric-size">—</strong></div></div>
+<div class="evaluation-grid"><div class="chart-panel"><h4>Loss by epoch</h4><div class="chart-legend"><span class="train-key">Training</span><span class="val-key">Holdout</span></div><div id="loss-chart" class="chart-empty">No training run yet.</div></div><div class="matrix-panel"><h4>Confusion matrix</h4><p class="micro">Rows: actual class. Columns: predicted class.</p><div class="table-scroll" id="confusion">No holdout results yet.</div></div></div>
+<p class="micro">Small or similar datasets may produce deceptively high scores. Keep images from the same scene or recording together, test with genuinely new conditions, and collect more varied samples.</p>
+</section>
+<section class="guide">
+<div><p class="eyebrow">UNDERSTAND THE MODEL</p><h2>What actually happens?</h2><p>This is not a simulation. Every class creates learnable weights; a softmax model learns from feature vectors extracted from your images.</p></div>
+<div class="guide-steps"><article><span>▧</span><h3>Extract features</h3><p>Resize and summarize spatial colors, brightness, color distributions and edges.</p></article><article><span>⌁</span><h3>Fit weights</h3><p>Gradient-based training minimizes classification loss using only the training images.</p></article><article><span>▥</span><h3>Evaluate</h3><p>A reproducible stratified holdout measures predictions on examples excluded from training.</p></article><article><span>◎</span><h3>Try a new image</h3><p>The same feature extractor transforms the image, and your learned classifier scores each label.</p></article></div>
+<p class="micro">The classifier uses hand-crafted visual features, not a pretrained deep neural network. It is best suited for simple visual patterns; object identity under varied conditions can be challenging. Model files contain learned numeric weights and label names, not raw images.</p>
+</section>
+</main>
+<footer><div><strong>ClassiFable</strong> · Learn by building.</div><div>Crafted by Gauri Gandhi · v1.0</div><a href="#top">Back to top</a></footer>
+<dialog id="camera-dialog"><div class="dialog-head"><h2>Local camera capture</h2><button id="close-camera" class="secondary">Close</button></div><p id="camera-status">Starting camera…</p><video id="camera-video" autoplay muted playsinline></video><button id="capture" disabled>Capture image</button><p class="micro">Camera only starts after you choose a camera control. Closing or capturing stops all video tracks.</p></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
